@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjima jurnali — Ipak Yoʻli Manga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lapis:#14378a; --lapis-deep:#0c2260; --turq:#1fb3aa; --turq-pale:#d6f1ee;
+  --ikat:#c42f5b; --saffron:#e8a62c; --sand:#fbf6ea; --sand-dk:#ece2c8; --ink:#17203d;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.75}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+
+.ikat{height:22px;background:
+  linear-gradient(135deg,var(--ikat) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(225deg,var(--ikat) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(315deg,var(--saffron) 25%,transparent 25%) 0 0/22px 22px,
+  linear-gradient(45deg,var(--saffron) 25%,transparent 25%) 0 0/22px 22px,
+  var(--lapis-deep)}
+
+header{background:var(--lapis-deep);color:#fff;position:sticky;top:0;z-index:50}
+.bar{max-width:1040px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.logo{font-family:"Rozha One",serif;font-size:1.5rem;text-decoration:none;color:var(--saffron)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;font-weight:600;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--turq)}
+
+.title{background:
+  conic-gradient(from 45deg at 50% 50%,var(--lapis) 0 25%,var(--lapis-deep) 0 50%,var(--lapis) 0 75%,var(--lapis-deep) 0) 0 0/56px 56px;
+  color:#fff;text-align:center;padding:44px 20px}
+.title h1{font-family:"Rozha One",serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);color:var(--saffron)}
+.title p{color:#e6ecff;margin-top:6px}
+
+.layout{max-width:1040px;margin:48px auto 72px;padding:0 20px;display:flex;gap:36px;align-items:flex-start}
+.main-col{flex:3;min-width:0}
+.side{flex:1;min-width:210px;position:sticky;top:90px}
+
+.side-block{background:#fff;border:2px solid var(--sand-dk);border-radius:4px 4px 4px 4px;box-shadow:4px 4px 0 var(--sand-dk);padding:20px}
+.side-block h3{font-family:"Rozha One",serif;font-weight:400;font-size:1.1rem;color:var(--ikat);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--sand-dk)}
+.side-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--lapis);font-weight:700;font-size:.95rem;padding:10px 6px;border-bottom:1px dashed var(--sand-dk)}
+.side-link:last-child{border-bottom:0}
+.side-link::before{content:"";width:9px;height:9px;background:var(--turq);transform:rotate(45deg);flex-shrink:0}
+.side-link:hover{background:var(--turq-pale)}
+
+.back{display:inline-block;color:var(--ikat);font-weight:700;text-decoration:none;margin-bottom:24px;border-bottom:2px solid transparent}
+.back:hover{border-color:var(--ikat)}
+
+.note{background:#fff;border:2px solid var(--sand-dk);border-radius:4px;box-shadow:5px 5px 0 var(--sand-dk);margin-bottom:30px;overflow:hidden}
+.note-head{background:var(--lapis-deep);color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:flex-start}
+.num{background:var(--saffron);color:var(--ink);font-family:"Rozha One",serif;border-radius:50%;width:34px;height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.jp{font-size:1.1rem;line-height:1.55}
+.jp small{display:block;font-size:.8rem;opacity:.7;margin-top:2px}
+.uz{background:var(--turq);color:var(--ink);padding:14px 22px;font-size:1.1rem;font-weight:700;border-top:3px solid var(--saffron);border-bottom:3px solid var(--saffron)}
+.toggle{width:100%;text-align:left;background:none;border:0;cursor:pointer;font:inherit;font-weight:700;color:var(--lapis);padding:12px 22px;display:flex;justify-content:space-between}
+.toggle:hover{background:var(--turq-pale)}
+.body{display:none;padding:6px 22px 22px}
+.body.open{display:block}
+.body h4{font-family:"Rozha One",serif;font-weight:400;color:var(--ikat);font-size:1rem;margin:10px 0 12px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;padding:12px 0;border-top:1px dashed var(--sand-dk)}
+.w{font-weight:700;color:var(--lapis);font-size:1.02rem}
+.d{font-size:.93rem}
+.tag{display:inline-block;background:var(--turq-pale);color:var(--lapis-deep);font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:2px;margin-left:4px}
+.ref{font-style:italic;opacity:.7;font-size:.88rem}
+
+footer{background:var(--lapis-deep);color:#cfd8f5;text-align:center;padding:26px 20px;font-size:.9rem}
+footer a{color:var(--saffron)}
+
+@media(max-width:760px){
+  .layout{flex-direction:column}
+  .side{position:static;width:100%}
+  .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Ipak Yoʻli Manga</a>
+    <nav aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="translation.html" aria-current="page">Tarjima jurnali</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Galereya</a>
+      <a href="contact.html">Aloqa</a>
+    </nav>
+  </div>
+  <div class="ikat" aria-hidden="true"></div>
+</header>
+
+<div class="title">
+  <h1>Tarjima jurnali</h1>
+  <p>Yaponcha asl matn → oʻzbekcha tarjima + soʻz tahlili</p>
+</div>
+<div class="ikat" aria-hidden="true"></div>
+
+<div class="layout">
+  <div class="main-col">
+    <a class="back" href="index.html">← Bosh sahifa</a>
+
+    <!-- NOTE 0 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">★</div>
+        <div class="jp">「私の人生は、その瞬間から始まったような気がする。」<small>小説翻訳 / Badiiy tarjima</small></div>
+      </div>
+      <div class="uz">Hayotim aynan oʻsha daqiqadan boshlangandek tuyuladi.</div>
+      <button class="toggle" onclick="tg(this)"><span>🔍 Soʻz va grammatika tahlili</span><span>▲</span></button>
+      <div class="body open">
+        <h4>Soʻz tahlili</h4>
+        <div class="row"><div class="w">Hayotim</div><div class="d"><em>hayot</em>（人生）＋ <em>-im</em>（私の）。所有を表す語尾が名詞にくっつく。</div></div>
+        <div class="row"><div class="w">aynan</div><div class="d">「まさに」。<em>oʻsha</em> を強調している。</div></div>
+        <div class="row"><div class="w">oʻsha daqiqadan</div><div class="d"><em>oʻsha</em>（その）＋ <em>daqiqa</em>（瞬間・分）＋ <em>-dan</em>（〜から）。<span class="tag">chiqish kelishigi</span></div></div>
+        <div class="row"><div class="w">boshlangandek</div><div class="d"><em>boshlan-</em>（始まる）＋ <em>-gan</em>（〜した）＋ <em>-dek</em>（〜のように）。「始まったように」。<span class="tag">sifatdosh</span></div></div>
+        <div class="row"><div class="w">tuyuladi</div><div class="d"><em>tuyul-</em>（感じられる）＋ <em>-adi</em>（3人称の現在）。「〜気がする」にあたる。</div></div>
+      </div>
+    </article>
+
+    <!-- NOTE 1 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">1</div>
+        <div class="jp">「よし！河童を捕まえて一攫千金目指すぞ！」<small>Asl matn / Yaponcha dialog</small></div>
+      </div>
+      <div class="uz">Yaxshi! Kappani tutib, bir zumda boy boʻlaman!</div>
+      <button class="toggle" onclick="tg(this)"><span>🔍 Soʻz va grammatika tahlili</span><span>▲</span></button>
+      <div class="body open">
+        <h4>Soʻz tahlili</h4>
+        <div class="row"><div class="w">Yaxshi!</div><div class="d">「よし！」にあたる掛け声。直訳は「いい」。</div></div>
+        <div class="row"><div class="w">Kappani</div><div class="d"><em>kappa</em>（河童）＋ <em>-ni</em>（〜を）。日本の妖怪なのでそのまま使う。<span class="tag">tushum kelishigi</span></div></div>
+        <div class="row"><div class="w">tutib</div><div class="d"><em>tut-</em>（捕まえる）＋ <em>-ib</em>（〜して）。文をつなぐ形。<span class="tag">ravishdosh</span></div></div>
+        <div class="row"><div class="w">bir zumda</div><div class="d"><em>bir</em>（ひとつ）＋ <em>zum</em>（瞬間）＋ <em>-da</em>（〜で）。「一瞬で」＝「一攫千金」のニュアンス。<span class="tag">oʻrin-payt kelishigi</span></div></div>
+        <div class="row"><div class="w">boy boʻlaman</div><div class="d"><em>boy</em>（金持ち）＋ <em>boʻl-</em>（なる）＋ <em>-a-</em> ＋ <em>-man</em>（私は）。「金持ちになるぞ」。<br><span class="ref">現在形が未来や決意も表す。</span></div></div>
+      </div>
+    </article>
+
+    <!-- NOTE 2 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">2</div>
+        <div class="jp">「借金作ってなにしてるの？」<small>Asl matn / Yaponcha dialog</small></div>
+      </div>
+      <div class="uz">Qarz qilib, nima qilyapsan?</div>
+      <button class="toggle" onclick="tg(this)"><span>🔍 Soʻz va grammatika tahlili</span><span>▲</span></button>
+      <div class="body open">
+        <h4>Soʻz tahlili</h4>
+        <div class="row"><div class="w">Qarz qilib</div><div class="d"><em>qarz</em>（借金）＋ <em>qil-</em>（する）＋ <em>-ib</em>（〜して）。「借金を作って」。<span class="tag">ravishdosh</span></div></div>
+        <div class="row"><div class="w">nima</div><div class="d">「何」。疑問詞。</div></div>
+        <div class="row"><div class="w">qilyapsan</div><div class="d"><em>qil-</em>（する）＋ <em>-yap-</em>（〜している）＋ <em>-san</em>（あなたは）。「何をしているの」。<span class="tag">davomli hozirgi zamon</span><br><span class="ref">sen は親しい相手に使う言い方。</span></div></div>
+      </div>
+    </article>
+
+    <!-- NOTE 3 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">3</div>
+        <div class="jp">「あんたなんか人間じゃない」<small>Asl matn / Yaponcha dialog</small></div>
+      </div>
+      <div class="uz">Sen odam ham emassan.</div>
+      <button class="toggle" onclick="tg(this)"><span>🔍 Soʻz va grammatika tahlili</span><span>▲</span></button>
+      <div class="body open">
+        <h4>Soʻz tahlili</h4>
+        <div class="row"><div class="w">Sen</div><div class="d">「おまえ」。親しい、または乱暴な呼び方。ここでは強い言い方にするため入れた。</div></div>
+        <div class="row"><div class="w">odam</div><div class="d">「人間・人」。</div></div>
+        <div class="row"><div class="w">ham</div><div class="d">「〜も・〜さえ」。否定文では「〜ですらない」の強調になる。</div></div>
+        <div class="row"><div class="w">emassan</div><div class="d"><em>emas</em>（〜ではない）＋ <em>-san</em>（あなたは）。名詞を否定する形。<span class="tag">inkor</span></div></div>
+      </div>
+    </article>
+
+    <!-- ここにノートを追加 -->
+  </div>
+
+  <aside class="side">
+    <div class="side-block">
+      <h3>📂 メニュー</h3>
+      <a class="side-link" href="grammar.html">文法ノート</a>
+      <a class="side-link" href="novel.html">小説翻訳</a>
+      <a class="side-link" href="studyblog.html">勉強のひとことブログ</a>
+      <a class="side-link" href="dictionary.html">辞書</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <p>© 2026 Ipak Yoʻli Manga · <a href="contact.html">Aloqa</a></p>
+</footer>
+
+<script>
+function tg(b){
+  var body=b.nextElementSibling;
+  body.classList.toggle('open');
+  b.lastElementChild.textContent=body.classList.contains('open')?'▲':'▼';
+}
+</script>
+</body>
+</html>
