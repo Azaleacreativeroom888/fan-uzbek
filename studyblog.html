@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勉強のひとことブログ — Ipak Yoʻli Manga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lapis:#14378a; --lapis-deep:#0c2260; --turq:#1fb3aa; --turq-pale:#d6f1ee;
+  --ikat:#c42f5b; --saffron:#e8a62c; --sand:#fbf6ea; --sand-dk:#ece2c8; --ink:#17203d;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.8}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+
+.ikat{height:22px;background:
+  linear-gradient(135deg,var(--ikat) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(225deg,var(--ikat) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(315deg,var(--saffron) 25%,transparent 25%) 0 0/22px 22px,
+  linear-gradient(45deg,var(--saffron) 25%,transparent 25%) 0 0/22px 22px,
+  var(--lapis-deep)}
+
+header{background:var(--lapis-deep);color:#fff;position:sticky;top:0;z-index:50}
+.bar{max-width:1040px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.logo{font-family:"Rozha One",serif;font-size:1.5rem;text-decoration:none;color:var(--saffron)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;font-weight:600;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--turq)}
+
+.title{background:
+  conic-gradient(from 45deg at 50% 50%,var(--lapis) 0 25%,var(--lapis-deep) 0 50%,var(--lapis) 0 75%,var(--lapis-deep) 0) 0 0/56px 56px;
+  color:#fff;text-align:center;padding:44px 20px}
+.title h1{font-family:"Rozha One",serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--saffron)}
+.title p{color:#e6ecff;margin-top:6px}
+
+.wrap{max-width:760px;margin:48px auto 72px;padding:0 20px;display:flex;flex-direction:column;gap:22px}
+.back{align-self:flex-start;color:var(--ikat);font-weight:700;text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-color:var(--ikat)}
+
+.entry{background:#fff;border:2px solid var(--lapis-deep);border-radius:4px;box-shadow:5px 5px 0 var(--sand-dk);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.entry:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--turq)}
+.entry-head{background:var(--saffron);border-bottom:2px solid var(--lapis-deep);padding:8px 18px}
+.entry-date{font-family:"Rozha One",serif;letter-spacing:1.5px;color:var(--lapis-deep)}
+.entry-body{padding:18px 20px 22px}
+.entry-body strong{color:var(--ikat)}
+
+.divider{display:flex;align-items:center;gap:12px}
+.divider::before,.divider::after{content:"";flex:1;height:10px;opacity:.55;
+  background:linear-gradient(135deg,var(--turq) 25%,transparent 25%) -5px 0/10px 10px,
+  linear-gradient(225deg,var(--turq) 25%,transparent 25%) -5px 0/10px 10px}
+.divider span{color:var(--ikat)}
+
+footer{background:var(--lapis-deep);color:#cfd8f5;text-align:center;padding:26px 20px;font-size:.9rem}
+footer a{color:var(--saffron)}
+
+@media(prefers-reduced-motion:reduce){.entry{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Ipak Yoʻli Manga</a>
+    <nav aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="translation.html" aria-current="page">Tarjima jurnali</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Galereya</a>
+      <a href="contact.html">Aloqa</a>
+    </nav>
+  </div>
+  <div class="ikat" aria-hidden="true"></div>
+</header>
+
+<div class="title">
+  <h1>✍️ 勉強のひとことブログ</h1>
+  <p>Kundalik oʻqish yozuvlari — 日々の勉強メモ</p>
+</div>
+<div class="ikat" aria-hidden="true"></div>
+
+<div class="wrap">
+  <a class="back" href="translation.html">← Tarjima jurnaliga qaytish</a>
+
+  <!-- サンプル（書き換えて使う） -->
+  <article class="entry">
+    <div class="entry-head"><span class="entry-date">2026 · 12 · 21</span></div>
+    <div class="entry-body">
+      <p>ここに勉強のひとことを書きます。単語や言い回しを目立たせたいときは <strong>Salom</strong> のように太字にできます。</p>
+    </div>
+  </article>
+
+  <!-- 追加エントリーは、ここにコピペして増やす（新しい日付を上に置く）
+  <div class="divider"><span>•</span></div>
+  <article class="entry">
+    <div class="entry-head"><span class="entry-date">2026 · MM · DD</span></div>
+    <div class="entry-body">
+      <p>日記の内容をここに書く。</p>
+    </div>
+  </article>
+  -->
+</div>
+
+<footer>
+  <p>© 2026 Ipak Yoʻli Manga · <a href="contact.html">Aloqa</a></p>
+</footer>
+
+</body>
+</html>
